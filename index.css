@@ -1,4 +1,7 @@
-* {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
@@ -14,10 +17,12 @@ body {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
+  gap: 20px;
+  padding-inline: 20px;
 }
 @media (max-width: 570px) {
   #profile {
+    flex-direction: column;
     justify-content: center;
   }
 }
@@ -26,12 +31,39 @@ body {
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  padding: 20px;
+  flex: 1 1 auto;
+  padding: 20px 0;
   color: #202020;
 }
+@media (max-width: 570px) {
+  #profile #basic {
+    flex-direction: column;
+    padding: 20px 0 0;
+  }
+}
+#profile #basic > div {
+  margin-left: 20px;
+}
+#profile #basic > div h1 {
+  font-size: clamp(2.5rem, 5vw, 3rem);
+}
+@media (max-width: 570px) {
+  #profile #basic > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-left: 0;
+  }
+  #profile #basic > div h2 {
+    width: auto;
+    display: inline-block;
+  }
+}
 #profile img {
-  width: 30%;
+  width: clamp(110px, 16vw, 190px);
   height: auto;
+  flex-shrink: 0;
   border-radius: 10%;
 }
 @media (max-width: 570px) {
@@ -39,42 +71,25 @@ body {
     display: none;
   }
 }
-#profile div {
-  margin-left: 20px;
-}
-#profile div h1 {
-  font-size: clamp(2.5rem, 5vw, 3rem);
-}
-@media (max-width: 570px) {
-  #profile div {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-  #profile div h2 {
-    width: auto;
-    display: inline-block;
-  }
-}
 
 #parent {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
   margin-top: 20px;
 }
 
 #skills {
   display: flex;
   flex-direction: row;
-  flex-grow: 0.8;
-  justify-content: space-around;
-  width: auto;
-  padding: 1rem;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  width: min(90%, 900px);
+  max-width: calc(100% - 40px);
+  margin-inline: auto;
+  padding: 1.5rem 2.5rem;
   background-color: #35374B;
   color: #DCC7BE;
-  border-radius: 0 20px 20px 0;
+  border-radius: 20px;
 }
 #skills .outer {
   list-style: none;
@@ -89,7 +104,7 @@ body {
   padding-inline: 1rem;
 }
 #skills #vbar {
-  height: 100%;
+  align-self: stretch;
   width: 1px;
   background-color: #DCC7BE;
 }
@@ -112,95 +127,101 @@ body {
 #skills .skill {
   font-size: clamp(1.2rem, 3vw, 2rem);
 }
-
-#socials {
-  width: 30%;
-  margin-right: 10px;
-}
-#socials h4 {
-  margin-bottom: 10px;
-  font-size: 2em;
-  text-align: center;
-  color: #202020;
-}
-#socials div {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-#socials div ul {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  list-style-type: none;
-  font-size: 1.5em;
-}
-#socials div ul li {
-  margin-bottom: 10px;
-}
-#socials .svg {
-  fill: #35374B;
-  width: 10vw;
-}
-#socials .svg:hover {
-  fill: #4A4D69 !important;
-  text-decoration: none;
-}
-
-@media (max-width: 700px) {
-  #socials {
-    margin-right: 20px;
+@media (max-width: 600px) {
+  #skills {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: auto;
+    padding: 1.25rem;
   }
-  #socials h4 {
+  #skills #vbar {
     display: none;
   }
-  #socials div {
-    display: flex;
-    flex-direction: column;
-    justify-self: space-between;
-    align-items: flex-end;
-  }
-  #socials div ul {
-    display: block;
+  #skills #favs,
+  #skills #others {
+    padding-inline: 0;
+    text-align: center;
   }
 }
-@media (max-width: 570px) {
-  #bioAndSkills {
-    width: 60%;
-  }
-  #socials {
-    justify-content: center;
-    width: 20%;
-    margin-left: 10px;
-    margin-right: 10px;
-  }
+
+#socials {
+  flex-shrink: 0;
 }
-#highlights {
+#socials > div {
   display: flex;
   flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+#socials ul {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  list-style-type: none;
+}
+#socials li {
+  display: flex;
+  margin: 0;
+}
+#socials a {
+  display: flex;
+  line-height: 0;
+}
+#socials .svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+  fill: #35374B;
+  transition: fill 0.2s ease, transform 0.2s ease;
+}
+#socials .svg:hover {
+  fill: #4A4D69;
+  transform: translateY(-1px);
+}
+@media (max-width: 570px) {
+  #socials .svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+#highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 25%);
   justify-content: space-between;
   margin-top: 50px;
 }
-#highlights #education, #highlights #achievements, #highlights #projects {
-  width: 25%;
-  border-radius: 0 20px 20px 0;
-  padding: 20px;
-  padding-left: 30px;
+#highlights #education,
+#highlights #achievements,
+#highlights #projects {
+  width: auto;
+  padding: 20px 20px 20px 30px;
   background-color: #35374B;
   color: #DCC7BE;
 }
-#highlights #education h4, #highlights #achievements h4, #highlights #projects h4 {
+#highlights #education h4,
+#highlights #achievements h4,
+#highlights #projects h4 {
   font-size: 1.75em;
   text-decoration: underline;
   margin-bottom: 10px;
 }
-#highlights #education ul, #highlights #achievements ul, #highlights #projects ul {
+#highlights #education ul,
+#highlights #achievements ul,
+#highlights #projects ul {
   font-size: 1.45em;
 }
-#highlights #education ul > li > ul, #highlights #achievements ul > li > ul, #highlights #projects ul > li > ul {
+#highlights #education ul > li > ul,
+#highlights #achievements ul > li > ul,
+#highlights #projects ul > li > ul {
   margin-left: 30px;
   list-style-type: square;
   font-size: 0.9em;
+}
+#highlights #education {
+  border-radius: 0 20px 20px 0;
 }
 #highlights #achievements {
   border-radius: 20px;
@@ -218,17 +239,15 @@ body {
 
 @media (max-width: 750px) {
   #highlights {
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100vw;
-  }
-  #highlights #education, #highlights #achievements, #highlights #projects {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
     width: 80%;
-    border-radius: 20px;
+    margin-inline: auto;
   }
-  #highlights > div:not(:last-child) {
-    margin-bottom: 20px;
+  #highlights #education,
+  #highlights #achievements,
+  #highlights #projects {
+    border-radius: 20px;
   }
 }
 

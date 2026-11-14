@@ -1,287 +1,283 @@
-// $primary-color: #50727B;
 $primary-color: #779CAB;
 $secondary-color: #35374B;
-// $secondary-color: #101010;
 $text-color: #DCC7BE;
-// $text-color: #e0e0e0;
-// $text-no-background: #25273B;
 $text-no-background: #202020;
 
-* {
-	margin: 0;
-	padding: 0;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-	font-family: serif;
-	background-color: $primary-color;
-	padding-bottom: 30px;
+  font-family: serif;
+  background-color: $primary-color;
+  padding-bottom: 30px;
 }
 
+// Sections are full-bleed so the outer cards can meet the screen edges
+
 #profile {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-	width: 100%;
-	@media (max-width: 570px) {
-		justify-content: center;
-	}
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-inline: 20px;
 
-	#basic {
-		display: flex;
-		flex-direction: row;
-		justify-content: flex-start;
-		align-items: center;
-		// width: 60%;
-		padding: 20px;
-		color: $text-no-background;
+  @media (max-width: 570px) {
+    flex-direction: column;
+    justify-content: center;
+  }
 
-		
-	}
+  #basic {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    flex: 1 1 auto;
+    padding: 20px 0;
+    color: $text-no-background;
 
-	img {
-		width: 30%;
-		height: auto;
-		border-radius: 10%;
+    @media (max-width: 570px) {
+      flex-direction: column;
+      padding: 20px 0 0;
+    }
 
-		@media (max-width: 570px) {
-			display: none;
-		}
-	}
+    > div {
+      margin-left: 20px;
 
-	div {
-		margin-left: 20px;
+      h1 {
+        font-size: clamp(2.5rem, 5vw, 3rem);
+      }
 
-		h1 {
-			font-size: clamp(2.5rem, 5vw, 3rem);
-		}
+      @media (max-width: 570px) {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-left: 0;
 
-		@media (max-width: 570px) {
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
-			
-			h2 {
-				width: auto;
-				display: inline-block;
-			}
-		}
-	}
+        h2 {
+          width: auto;
+          display: inline-block;
+        }
+      }
+    }
+  }
+
+  img {
+    width: clamp(110px, 16vw, 190px);
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 10%;
+
+    @media (max-width: 570px) {
+      display: none;
+    }
+  }
 }
 
 #parent {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	margin-top: 20px;
+  margin-top: 20px;
 }
 
-	#skills {
-		display: flex;
-		flex-direction: row;
-		flex-grow: 0.8;
-		justify-content: space-around;
-		width: auto;
-		padding: 1rem;
-		background-color: $secondary-color;
-		color: $text-color;
-		border-radius: 0 20px 20px 0;
+#skills {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  width: min(90%, 900px);
+  max-width: calc(100% - 40px);
+  margin-inline: auto;
+  padding: 1.5rem 2.5rem;
+  background-color: $secondary-color;
+  color: $text-color;
+  border-radius: 20px;
 
-		.outer {
-			list-style: none;
-			
-			> li:not(:last-child) {
-				margin-bottom: 20px;
-			}
-		}
+  .outer {
+    list-style: none;
 
-		.inner {
-			list-style: none;
-		}
+    > li:not(:last-child) {
+      margin-bottom: 20px;
+    }
+  }
 
-		#favs {
-			padding-inline: 1rem;
-		}
+  .inner {
+    list-style: none;
+  }
 
-		#vbar {
-			height: 100%;
-			width: 1px;
-			background-color: $text-color;
-		}
+  #favs {
+    padding-inline: 1rem;
+  }
 
-		#others {
-			padding-inline: 1rem;
+  #vbar {
+    align-self: stretch;
+    width: 1px;
+    background-color: $text-color;
+  }
 
-			ul {
-				list-style: none;
-			}
-		}
+  #others {
+    padding-inline: 1rem;
 
-		h4 {
-			margin-bottom: 10px;
-			font-size: clamp(1.5rem, 3vw, 4rem);
-			white-space: nowrap;
+    ul {
+      list-style: none;
+    }
+  }
 
-			// @media (max-width: 570px) {
-			// 	font-size: 1.5rem;
-			// }
-		}
+  h4 {
+    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 3vw, 4rem);
+    white-space: nowrap;
+  }
 
-		#favs p {
-			margin-bottom: 5px;
-			font-size: clamp(1.5rem, 3vw, 3rem);
-			text-decoration: underline;
-		}
+  #favs p {
+    margin-bottom: 5px;
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    text-decoration: underline;
+  }
 
-		.skill {
-			font-size: clamp(1.2rem, 3vw, 2rem);
-		}
-	}
+  .skill {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+  }
 
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: auto;
+    padding: 1.25rem;
+
+    #vbar {
+      display: none;
+    }
+
+    #favs,
+    #others {
+      padding-inline: 0;
+      text-align: center;
+    }
+  }
+}
+
+// Social links now live in the header, balanced against the name/portrait
 #socials {
-	width: 30%;
-	margin-right: 10px;
+  flex-shrink: 0;
 
-	h4 {
-		margin-bottom: 10px;
-		font-size: 2em;
-		text-align: center;
-		color: $text-no-background;
-	}
+  > div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
 
-	div {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
+  ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    list-style-type: none;
+  }
 
-		ul {
-			display: flex;
-			flex-direction: column;
-			justify-content: space-between;
-			list-style-type: none;
-			font-size: 1.5em;
+  li {
+    display: flex;
+    margin: 0;
+  }
 
-			li {
-				margin-bottom: 10px;
-			}
-		}
-	}
+  a {
+    display: flex;
+    line-height: 0;
+  }
 
-	.svg {
-		fill: $secondary-color;
-		width: 10vw;
+  .svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+    fill: $secondary-color;
+    transition: fill 0.2s ease, transform 0.2s ease;
 
-		&:hover {
-			fill: #4A4D69 !important;
-			text-decoration: none;
-		}
-	}
-}
+    &:hover {
+      fill: #4A4D69;
+      transform: translateY(-1px);
+    }
+  }
 
-@media (max-width: 700px) {
-	#socials {
-		margin-right: 20px;
-
-		h4 {
-			display: none;
-		}
-
-		div {
-			display: flex;
-			flex-direction: column;
-			justify-self: space-between;
-			align-items: flex-end;
-
-
-			ul {
-				display: block;
-			}
-		}
-	}
-}
-
-@media (max-width: 570px) {
-	#bioAndSkills {
-		width: 60%;
-	}
-
-	#socials {
-		justify-content: center;
-		width: 20%;
-		margin-left: 10px;
-		margin-right: 10px;
-	}
+  @media (max-width: 570px) {
+    .svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
 }
 
 #highlights {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	margin-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(3, 25%);
+  justify-content: space-between;
+  margin-top: 50px;
 
-	#education, #achievements, #projects {
-		width: 25%;
+  #education,
+  #achievements,
+  #projects {
+    width: auto;
+    padding: 20px 20px 20px 30px;
+    background-color: $secondary-color;
+    color: $text-color;
 
-		border-radius: 0 20px 20px 0;
+    h4 {
+      font-size: 1.75em;
+      text-decoration: underline;
+      margin-bottom: 10px;
+    }
 
-		padding: 20px;
-		padding-left: 30px;
-		background-color: $secondary-color;
-		color: $text-color;
+    ul {
+      font-size: 1.45em;
 
-		h4 {
-			font-size: 1.75em;
-			text-decoration: underline;
-			margin-bottom: 10px;
-		}
+      > li > ul {
+        margin-left: 30px;
+        list-style-type: square;
+        font-size: 0.9em;
+      }
+    }
+  }
 
-		ul {
-			font-size: 1.45em;
+  #education {
+    border-radius: 0 20px 20px 0;
+  }
 
-			> li > ul {
-			margin-left: 30px;
-			list-style-type: square;
-			font-size: 0.9em;
-			}
-		}
-	}
+  #achievements {
+    border-radius: 20px;
+  }
 
-	#achievements {
-		border-radius: 20px;
-	}
+  #projects {
+    border-radius: 20px 0 0 20px;
 
-	#projects {
-		border-radius: 20px 0 0 20px;
+    a {
+      color: #CEB0A4;
+      text-decoration: none;
 
-		a {
-			color: #CEB0A4;
-			text-decoration: none;
-
-			&:hover {
-			color: #E9DBD6;
-			}
-		}
-	}
+      &:hover {
+        color: #E9DBD6;
+      }
+    }
+  }
 }
 
 @media (max-width: 750px) {
-	#highlights {
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
+  #highlights {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+    width: 80%;
+    margin-inline: auto;
+  }
 
-		width: 100vw;
-
-		#education, #achievements, #projects {
-			width: 80%;
-
-			border-radius: 20px;
-		}
-
-		> div:not(:last-child) {
-			margin-bottom: 20px;
-		}
-	}
+  #highlights #education,
+  #highlights #achievements,
+  #highlights #projects {
+    border-radius: 20px;
+  }
 }
